@@ -1,0 +1,15 @@
+.reportsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 120vh;
+  padding: 20px;
+}
+
+
+.chartsContainer {
+  display: grid;
+  width: 120vh;
+  grid-template-columns: 1fr 1fr;
+
+}
+
