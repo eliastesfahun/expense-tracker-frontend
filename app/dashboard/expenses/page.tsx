@@ -111,7 +111,6 @@ export default function ExpensesPage() {
     }
   };
 
-
   const startEdit = (exp: Expense) => {
     setEditingId(exp._id);
     setForm({
@@ -127,15 +126,18 @@ export default function ExpensesPage() {
     if (!sortConfig) return 0;
     const { key, direction } = sortConfig;
 
-    let valA: string | number = a[key] as any;
-    let valB: string | number = b[key] as any;
+    let valA: number | string;
+    let valB: number | string;
 
     if (key === 'amount') {
-      valA = Number(valA);
-      valB = Number(valB);
+      valA = Number(a.amount);
+      valB = Number(b.amount);
     } else if (key === 'date') {
-      valA = new Date(valA as string).getTime();
-      valB = new Date(valB as string).getTime();
+      valA = new Date(a.date).getTime();
+      valB = new Date(b.date).getTime();
+    } else {
+      valA = String(a[key]);
+      valB = String(b[key]);
     }
 
     if (valA < valB) return direction === 'asc' ? -1 : 1;
@@ -152,7 +154,6 @@ export default function ExpensesPage() {
     setSortConfig({ key, direction });
   };
 
-  
   const getSortArrow = (key: keyof Expense) => {
     if (!sortConfig || sortConfig.key !== key) return '';
     return sortConfig.direction === 'asc' ? ' ↑' : ' ↓';
@@ -186,12 +187,11 @@ export default function ExpensesPage() {
         </select>
 
         <input
-            type="text"
-            placeholder="Description"
-            value={form.description || ''}
-            onChange={e => setForm({ ...form, description: e.target.value })}
+          type="text"
+          placeholder="Description"
+          value={form.description || ''}
+          onChange={e => setForm({ ...form, description: e.target.value })}
         />
-
 
         <input
           type="date"
@@ -228,7 +228,7 @@ export default function ExpensesPage() {
           ))}
         </tbody>
       </table>
-      <ExpensesBarChart expenses={expenses}/>
+      <ExpensesBarChart expenses={expenses} />
     </div>
   );
 }

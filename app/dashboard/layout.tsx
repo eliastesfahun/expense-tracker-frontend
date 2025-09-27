@@ -16,6 +16,7 @@ export default function DashboardLayout({
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleSidebar = () => setIsOpen(!isOpen);
+
   useEffect(() => {
     const checkLogin = async () => {
       try {
@@ -44,7 +45,7 @@ export default function DashboardLayout({
         style={{
           position: "fixed",
           top: 0,
-          left: 0,                
+          left: 0,
           width: isOpen ? "250px" : "20px",
           transition: "0.4s",
           overflowX: "hidden",
@@ -57,7 +58,7 @@ export default function DashboardLayout({
           gap: "30px",
           display: "flex",
           flexDirection: "column",
-          margin: "0",
+          margin: 0,
           borderRadius: "5px",
         }}
       >
@@ -73,6 +74,7 @@ export default function DashboardLayout({
             Dashboard
           </Link>
         </li>
+
         <li className={styles.menuItem}>
           <Link className={styles.iconLink} href="/dashboard/expenses">
             <img src="/expenses.png" alt="Expenses" className={styles.icons} />
@@ -81,28 +83,32 @@ export default function DashboardLayout({
             Expenses
           </Link>
         </li>
+
         <li className={styles.menuItem}>
           <Link className={styles.iconLink} href="/dashboard/income">
-            <img src="/income.png" alt="income" className={styles.icons} />
+            <img src="/income.png" alt="Income" className={styles.icons} />
           </Link>
           <Link className={`${styles.menuSelection} ${!isOpen ? styles.open : ""}`} href="/dashboard/income">
             Income
           </Link>
         </li>
+
         <li className={styles.menuItem}>
           <Link className={styles.iconLink} href="/dashboard/reports">
-            <img src="/reports.png" alt="income" className={styles.icons} />
+            <img src="/reports.png" alt="Reports" className={styles.icons} />
           </Link>
           <Link className={`${styles.menuSelection} ${!isOpen ? styles.open : ""}`} href="/dashboard/reports">
             Reports
           </Link>
         </li>
+
         <li className={styles.menuItem}>
-            <span className={`${styles.menuSelection} ${!isOpen ? styles.open : ""}`}>
-                <LogoutForm />
-            </span>
+          <span className={`${styles.menuSelection} ${!isOpen ? styles.open : ""}`}>
+            <LogoutForm />
+          </span>
         </li>
       </ul>
+
       <main
         style={{
           marginLeft: isOpen ? "300px" : "60px",

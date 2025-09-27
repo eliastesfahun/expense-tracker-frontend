@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
 import ExpensesBarChart from "@/components/charts/ExpBarChart";
 import IncomesBarChart from "@/components/charts/IncomeBarChart";
 import { useEffect, useState } from "react";
-import styles from "./reports.module.css"
+import styles from "./reports.module.css";
 
 type Income = {
   _id: string;
@@ -69,16 +69,20 @@ export default function ReportsPage() {
 
     switch (filter) {
       case "day":
-        startDate = new Date(now.setDate(now.getDate() - 1));
+        startDate = new Date(now);
+        startDate.setDate(now.getDate() - 1);
         break;
       case "week":
-        startDate = new Date(now.setDate(now.getDate() - 7));
+        startDate = new Date(now);
+        startDate.setDate(now.getDate() - 7);
         break;
       case "month":
-        startDate = new Date(now.setMonth(now.getMonth() - 1));
+        startDate = new Date(now);
+        startDate.setMonth(now.getMonth() - 1);
         break;
       case "year":
-        startDate = new Date(now.setFullYear(now.getFullYear() - 1));
+        startDate = new Date(now);
+        startDate.setFullYear(now.getFullYear() - 1);
         break;
       case "custom":
         startDate = new Date(customRange.start);
@@ -97,8 +101,8 @@ export default function ReportsPage() {
   const filteredIncomes = filterByDate(incomes);
   const filteredExpenses = filterByDate(expenses);
 
-  const totalIncome = filteredIncomes.reduce((sum, inc) => sum + Number(inc.amount || 0), 0);
-  const totalExpenses = filteredExpenses.reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
+  const totalIncome = filteredIncomes.reduce((sum, inc) => sum + Number(inc.amount), 0);
+  const totalExpenses = filteredExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0);
   const balance = totalIncome - totalExpenses;
 
   return (
@@ -155,14 +159,15 @@ export default function ReportsPage() {
           ))}
         </tbody>
       </table>
-    <div className={styles.chartsContainer}>
+
+      <div className={styles.chartsContainer}>
         <div>
-            <IncomesBarChart incomes={incomes} />
+          <IncomesBarChart incomes={incomes} />
         </div>
         <div>
-            <ExpensesBarChart expenses={expenses} />
+          <ExpensesBarChart expenses={expenses} />
         </div>
-    </div>
+      </div>
     </div>
   );
 }

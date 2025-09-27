@@ -65,11 +65,7 @@ export default function IncomePage() {
   // إضافة أو تعديل دخل
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    if (!user) {
-      alert('User not loaded yet');
-      return;
-    }
+    if (!user) return alert('User not loaded yet');
 
     const incomeData = {
       ...form,
@@ -78,7 +74,6 @@ export default function IncomePage() {
     };
 
     if (editingId) {
-      // تعديل
       const res = await fetch(`http://localhost:5002/income/${editingId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -95,7 +90,6 @@ export default function IncomePage() {
         alert(data.message || 'Error updating income');
       }
     } else {
-      // إضافة
       const res = await fetch('http://localhost:5002/income', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -121,11 +115,8 @@ export default function IncomePage() {
     });
 
     const data = await res.json();
-    if (res.ok) {
-      setIncomes(incomes.filter(inc => inc._id !== id));
-    } else {
-      alert(data.message || 'Error deleting income');
-    }
+    if (res.ok) setIncomes(incomes.filter(inc => inc._id !== id));
+    else alert(data.message || 'Error deleting income');
   };
 
   // تجهيز البيانات للتعديل
@@ -144,15 +135,18 @@ export default function IncomePage() {
     if (!sortConfig) return 0;
     const { key, direction } = sortConfig;
 
-    let valA = a[key];
-    let valB = b[key];
+    let valA: number | string;
+    let valB: number | string;
 
     if (key === 'amount') {
-      valA = Number(valA);
-      valB = Number(valB);
+      valA = Number(a.amount);
+      valB = Number(b.amount);
     } else if (key === 'date') {
-      valA = new Date(valA as string).getTime();
-      valB = new Date(valB as string).getTime();
+      valA = new Date(a.date).getTime();
+      valB = new Date(b.date).getTime();
+    } else {
+      valA = String(a[key]);
+      valB = String(b[key]);
     }
 
     if (valA < valB) return direction === 'asc' ? -1 : 1;
@@ -162,9 +156,7 @@ export default function IncomePage() {
 
   const requestSort = (key: keyof Income) => {
     let direction: 'asc' | 'desc' = 'asc';
-    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') {
-      direction = 'desc';
-    }
+    if (sortConfig && sortConfig.key === key && sortConfig.direction === 'asc') direction = 'desc';
     setSortConfig({ key, direction });
   };
 
@@ -176,7 +168,6 @@ export default function IncomePage() {
   return (
     <div>
       <h1>Income</h1>
-
       {user && <p>Welcome, {user.username}!</p>}
 
       <form onSubmit={handleSubmit} style={{ marginBottom: '20px' }}>
@@ -187,7 +178,6 @@ export default function IncomePage() {
           onChange={e => setForm({ ...form, amount: e.target.value })}
           required
         />
-
         <select
           value={form.source}
           onChange={e => setForm({ ...form, source: e.target.value })}
@@ -201,12 +191,11 @@ export default function IncomePage() {
         </select>
 
         <input
-            type="text"
-            placeholder="Description"
-            value={form?.description || ''}
-            onChange={(e) => setForm({ ...form, description: e.target.value })}
+          type="text"
+          placeholder="Description"
+          value={form.description || ''}
+          onChange={e => setForm({ ...form, description: e.target.value })}
         />
-
 
         <input
           type="date"
@@ -243,7 +232,8 @@ export default function IncomePage() {
           ))}
         </tbody>
       </table>
-      <IncomesBarChart incomes={incomes}/>
+
+      <IncomesBarChart incomes={incomes} />
     </div>
   );
 }

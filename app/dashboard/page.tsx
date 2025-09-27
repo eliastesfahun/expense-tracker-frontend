@@ -25,6 +25,7 @@ export default function DashboardPage() {
       .then((res) => res.json())
       .then((data) => {
         if (data.user) setUser(data.user);
+        else setError("User data not found");
       })
       .catch((err) => {
         console.error(err);
@@ -38,11 +39,13 @@ export default function DashboardPage() {
 
     const fetchData = async () => {
       try {
-        const incomeRes = await fetch(`http://localhost:5002/income`, { credentials: "include" });
-        const expensesRes = await fetch(`http://localhost:5002/expenses`, { credentials: "include" });
+        const [incomeRes, expensesRes] = await Promise.all([
+          fetch(`http://localhost:5002/income/user/${user._id}`, { credentials: "include" }),
+          fetch(`http://localhost:5002/expenses/user/${user._id}`, { credentials: "include" }),
+        ]);
 
-        const incomeData = incomeRes.ok ? await incomeRes.json() : [];
-        const expensesData = expensesRes.ok ? await expensesRes.json() : [];
+        const incomeData: Income[] = incomeRes.ok ? await incomeRes.json() : [];
+        const expensesData: Expense[] = expensesRes.ok ? await expensesRes.json() : [];
 
         setIncomes(incomeData);
         setExpenses(expensesData);

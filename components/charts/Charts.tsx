@@ -7,10 +7,10 @@ type DashboardPieChartProps = {
   expenses: { amount: number }[];
 };
 
-export default function DashboardPieChart({ incomes, expenses }: DashboardPieChartProps) {
+export default function DashboardPieChart({ incomes = [], expenses = [] }: DashboardPieChartProps) {
   // حساب إجمالي الدخل والمصاريف
-  const totalIncome = incomes?.reduce((sum, income) => sum + Number(income.amount || 0), 0) || 0;
-  const totalExpenses = expenses?.reduce((sum, exp) => sum + Number(exp.amount || 0), 0) || 0;
+  const totalIncome = incomes.reduce((sum, income) => sum + (income.amount || 0), 0);
+  const totalExpenses = expenses.reduce((sum, exp) => sum + (exp.amount || 0), 0);
 
   const data = [
     { name: "Income", value: totalIncome },
